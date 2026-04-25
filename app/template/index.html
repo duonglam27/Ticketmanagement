@@ -1,0 +1,96 @@
+{% extends 'layout/base.html' %}
+
+{% block content %}
+
+<!-- 🎬 CATEGORY -->
+<div class="bg-dark py-2 mb-3">
+    <div class="container d-flex justify-content-between flex-wrap text-light">
+        <a href="#" class="text-light text-decoration-none">Nhạc sống</a>
+        <a href="#" class="text-light text-decoration-none">Sân khấu</a>
+        <a href="#" class="text-light text-decoration-none">Thể thao</a>
+        <a href="#" class="text-light text-decoration-none">Workshop</a>
+        <a href="#" class="text-light text-decoration-none">Trải nghiệm</a>
+        <a href="#" class="text-light text-decoration-none">Khác</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 🎞️ TOP BANNER SPLIT -->
+    <div class="row g-3 mb-3">
+
+        <!-- LEFT BIG -->
+        <div class="col-md-6">
+            <div class="position-relative banner-box">
+                <img src="https://sieuthiyte.com.vn/blog/wp-content/uploads/2025/05/su-kien-vpbank-kstar-spark-2025-768x480.jpg"
+                     class="w-100 rounded banner-img">
+
+                <button class="btn btn-light position-absolute bottom-0 start-0 m-3">
+                    Xem chi tiết
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT BIG -->
+        <div class="col-md-6">
+            <div class="position-relative banner-box">
+                <img src="https://sukienngocnam.com.vn/wp-content/uploads/2025/06/thiet-ke-poster-su-kien-ngoai-troi-.jpg"
+                     class="w-100 rounded banner-img">
+
+                <button class="btn btn-light position-absolute bottom-0 start-0 m-3">
+                    Xem chi tiết
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DOT INDICATOR -->
+    <div class="text-center mb-4">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <div class="mt-4">
+    <h4 class="mb-3">Sự kiện nổi bật</h4>
+
+    <div class="row">
+        {% for e in events %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <a href="{{ url_for('event_detail', event_id=e.id) }}" class="text-decoration-none text-dark">
+                <div class="card event-card h-100 shadow-sm border-0 transition-hover">
+
+                    <div class="position-relative overflow-hidden">
+                        <img src="{{ e.image_poster or 'https://picsum.photos/300/400' }}"
+                             class="card-img-top object-fit-cover"
+                             style="height: 350px;">
+
+                        <span class="position-absolute top-0 end-0 m-2 badge bg-success bg-opacity-75">
+                            {{ e.category }}
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold text-truncate mb-2">{{ e.name }}</h6>
+
+                        <div class="small text-muted mb-2">
+                            <i class="fas fa-map-marker-alt text-success me-1"></i> {{ e.city or e.location_name }}
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="text-secondary small">Sắp diễn ra</span>
+                            <span class="text-success fw-bold">Chi tiết <i class="fas fa-chevron-right ms-1 small"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</div>
+
+{% endblock %}
